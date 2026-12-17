@@ -1,6 +1,6 @@
 ---
 id: ci-build-fails
-status: in_review
+status: done
 priority: high
 kind: bug
 branch: bug/ci-build-fails
