@@ -58,7 +58,7 @@ GlobalExceptionHandler repeats code.
 
 Can InterfaceLog be on class level, now it is used on every method.
 
-### bug: CI build fails [in_progress, high]
+### bug: CI build fails [in_review, high]
 
 file: [ci-build-fails.md](ci-build-fails.md)
 
