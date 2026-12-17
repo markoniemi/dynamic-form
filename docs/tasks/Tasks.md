@@ -1,6 +1,8 @@
 ---
-create_branch: false
-create_pull_request: false
+create_branch: true
+create_pull_request: true
+commit_state_changes: true
+main_branch: master
 ---
 
 # Task Backlog
