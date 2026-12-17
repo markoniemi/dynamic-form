@@ -44,7 +44,7 @@ Priorities: `high` | `medium` | `low`.
 
 ## Backlog
 
-### lombok [approved, medium]
+### lombok [done, medium]
 
 file: [lombok.md](lombok.md)
 

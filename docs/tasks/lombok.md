@@ -1,6 +1,6 @@
 ---
 id: lombok
-status: in_review
+status: done
 priority: medium
 kind: task
 ---
