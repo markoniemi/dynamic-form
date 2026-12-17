@@ -42,9 +42,21 @@ Priorities: `high` | `medium` | `low`.
 
 ## Backlog
 
-### lombok [in_review, medium]
+### lombok [approved, medium]
 
 file: [lombok.md](lombok.md)
 
 - lombok is not used in all places where it could. Check where lombok could be used.
+
+### GlobalExceptionHandler [draft, low]
+
+GlobalExceptionHandler repeats code.
+
+### InterfaceLog [draft, low]
+
+Can InterfaceLog be on class level, now it is used on every method.
+
+### bug: CI build fails [planned, high]
+
+fix playwright fail in CI build.
 
