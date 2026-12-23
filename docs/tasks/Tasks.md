@@ -64,3 +64,11 @@ file: [ci-build-fails.md](ci-build-fails.md)
 
 fix playwright fail in CI build.
 
+### MCP [done, high]
+
+file: [mcp.md](mcp.md)
+
+Add MCP to backend. It allows ai to post forms. Probably needs following: 
+- list forms,
+- download form contents, 
+- post a form.

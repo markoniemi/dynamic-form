@@ -10,6 +10,7 @@ Spring Boot 4.1.2 / Java 21 REST API and OAuth2 resource server. Packages under 
 ## Layout
 - `controller/` (+ `GlobalExceptionHandler`) → `service/` → `repository/`; `entity/` JPA, `mapper/` MapStruct, DTOs live in the `api` module
 - `config/SecurityConfig`: `/api/**` authenticated, `/api/config/**` public, stateless JWT; roles come from `RoleClaimsConverter`; admin-only endpoints use `@PreAuthorize("hasAuthority('ROLE_ADMIN')")`
+- `mcp/FormMcpTools`: MCP server tools at `/mcp` (STREAMABLE), JWT-protected like `/api/**`; delegates to the form services, no logic of its own
 - `config/DatabaseInitializer` seeds `src/main/resources/forms/*.json` on startup, skipping existing `formKey`s
 - Profiles: `dev` (Postgres, `ddl-auto: update`), `prod` (env vars `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `OAUTH2_ISSUER_URI`; Flyway on, `ddl-auto: validate`), `test` (H2, `create-drop`)
 

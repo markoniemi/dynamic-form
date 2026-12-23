@@ -632,6 +632,16 @@ DELETE /api/form-data/submission/{id}
 
 **Response**: `204 No Content` or `404 Not Found`
 
+### 5.5 MCP Endpoint
+
+`POST /mcp` (Streamable HTTP, Spring AI MCP server). Tools, each over the same services as the REST endpoints above:
+
+- `list_forms`: as `GET /api/forms`
+- `get_form`: as `GET /api/forms/{formKey}`
+- `submit_form_data`: as `POST /api/form-data/{formKey}`, stored under the caller's username
+
+**Authentication**: Required (JWT bearer token, same issuer as the REST API). Clients use their own login: Claude Code signs in as the `claude-code` client (authorization code + PKCE, callback `http://localhost:8976/callback`). Client registration lives in `oauth2-server`.
+
 ## 6. Security
 
 ### 6.1 Authentication Flow

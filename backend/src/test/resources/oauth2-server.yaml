@@ -21,3 +21,14 @@ spring:
             require-proof-key: true
             token:
               access-token-time-to-live: 1h
+          # Claude Code (MCP client): public, PKCE, fixed loopback callback port 8976
+          claude-code:
+            registration:
+              client-id: claude-code
+              client-authentication-methods: [none]
+              authorization-grant-types: [authorization_code]
+              redirect-uris: [http://localhost:8976/callback]
+              scopes: [openid, profile, email]
+            require-proof-key: true
+            token:
+              access-token-time-to-live: 1h
