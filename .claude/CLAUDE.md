@@ -25,3 +25,14 @@ Conventions live in the skills under `.claude/skills/` (`dynamic-form-backend`, 
 ## Workflow
 - Do not commit unless asked; plan all changes upfront; use feature branches for significant work. This line is the whole mechanism by choice — there is deliberately no `ask`/`deny` permission rule for `git commit`, so leave `PowerShell(git *)` broad enough to cover it
 - Commit messages: one line, imperative, capitalized, no period, semicolons between concerns, what and why: `Add i18n for validation messages; replace 26 hardcoded strings in EditForm with translation keys`
+
+## Task workflow: before `in_review`
+Applies to every task that changes code, from `in_progress` and from `changes_requested`. Run in order on the branch diff (`master...HEAD`), before pushing or opening the PR:
+1. `test` skill; fix failures
+2. `simplify` skill
+3. `code-review` skill at medium; fix in-scope findings
+4. `ponytail:ponytail-review` skill; fix in-scope findings
+5. `test` skill again if steps 2-4 changed code; it must pass before `in_review`
+
+Commit the fixes on the task branch. Record one line per step under `## AI review` in the task file: findings, fixed, left out and why. A skill that fails or returns nothing is recorded as skipped, never as passed.
+Under `run-factory`, these steps are the AI review: do not also run its `review_skill` reviewers.
