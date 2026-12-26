@@ -72,3 +72,15 @@ Add MCP to backend. It allows ai to post forms. Probably needs following:
 - list forms,
 - download form contents, 
 - post a form.
+
+### feature: mcp missing features [plan_review, low]
+
+file: [mcp-missing-features.md](mcp-missing-features.md)
+
+- what other feature could be included in mcp?
+
+### feature: webmcp [plan_review, high]
+
+file: [webmcp.md](webmcp.md)
+
+- add webmcp support
