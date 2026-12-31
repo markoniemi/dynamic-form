@@ -1,6 +1,6 @@
 ---
 id: webmcp
-status: plan_review
+status: planned
 priority: high
 kind: feature
 branch: feature/webmcp
@@ -79,6 +79,14 @@ No changes to `api/`, `backend/`, `pom.xml`, the database or the auth server.
 2. **Should the agent be able to submit too?** Proposal: no, the user presses Submit. If yes, add `toolautosubmit` (declarative) or a `submit_form` tool marked `consequentialHint`; the confirmation the browser shows is not guaranteed.
 3. **Should it work for real users now, or only behind the Chrome flag?** Proposal: flag only. Turning it on for users needs an origin trial token registered by you for the production address, and it has to be renewed or removed when the trial ends. Adding the token would be a small follow-up.
 4. **Are these tools enough?** Proposal: yes. Reading submissions is left out because it hands personal data to the agent; `mcp-missing-features` asks the same question for `/mcp`. Creating forms is left out as well.
+
+### Answers
+
+1. browser
+2. both can be enabled? if user asks ai to submit, its fine.
+3. flag only
+4. yes
+
 
 ## To verify first when implementing
 
