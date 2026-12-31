@@ -79,7 +79,7 @@ file: [mcp-missing-features.md](mcp-missing-features.md)
 
 - what other feature could be included in mcp?
 
-### feature: webmcp [planning, high]
+### feature: webmcp [plan_review, high]
 
 file: [webmcp.md](webmcp.md)
 
