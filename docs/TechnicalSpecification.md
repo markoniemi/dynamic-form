@@ -642,6 +642,20 @@ DELETE /api/form-data/submission/{id}
 
 **Authentication**: Required (JWT bearer token, same issuer as the REST API). Clients use their own login: Claude Code signs in as the `claude-code` client (authorization code + PKCE, callback `http://localhost:8976/callback`). Client registration lives in `oauth2-server`.
 
+### 5.6 WebMCP Tools
+
+The page offers tools to an agent in the user's own browser, through the WebMCP API (`document.modelContext`). Frontend only: the tools use the signed-in user's token and the same services as the pages.
+
+- `list_forms`: as `GET /api/forms`. Offered while signed in.
+- `open_form(formKey)`: as `GET /api/forms/{formKey}`, then opens the form page. An unknown key returns an error and the user stays where they are. Offered while signed in.
+- `fill_form(values)`: on a form page, new or edit. Puts values into the visible fields, checked first: an unknown field, a wrong type or an unknown option fills nothing. It never submits; the user checks the form and presses Submit, so the browser's required-field checks run.
+
+Form titles, labels and options are written by users, so the tools' descriptions say to treat them as data. Each field control also carries a `toolparamdescription` attribute (its label, and for choice fields the allowed values); the browser's declarative form API reads it.
+
+**Browser support**: Chrome origin trial (Chrome 149+, Edge 150+). Turn it on locally with `chrome://flags/#enable-webmcp-testing`. Firefox and Safari have no implementation, so the tools are not offered there and nothing else changes.
+
+**Known gap**: in Chrome 159 the declarative form tool (a `toolname` on the `<form>`) fails when the agent calls it, so this app does not use one; `fill_form` is the only fill tool.
+
 ## 6. Security
 
 ### 6.1 Authentication Flow

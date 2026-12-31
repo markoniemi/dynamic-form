@@ -13,6 +13,7 @@ React 19 + TypeScript + Vite 8 SPA. Maven (`frontend-maven-plugin`, Node v24.13.
 - `src/services/` API clients on top of `http.ts` (`/api` base, bearer token option, throws `ApiValidationError` from `ProblemDetail.errors`)
 - `src/types/` shared types; `oidcConfig.ts` OIDC setup via `react-oidc-context`; `configClient.ts` fetches the issuer from `/api/config`
 - `src/i18n.ts` i18next; user-visible strings go through translation keys
+- WebMCP: `src/hooks/useWebMcpTool.ts` offers a tool to the browser while mounted (no-op without support); `src/services/fillFormTool.ts`, `formTools.ts`, `webMcpAttributes.ts` hold the tools and the field attributes. Spec 5.6
 - Tests live in `test/` (not next to sources): `renderWithProviders.tsx` wraps components, `testdata/` holds fixtures, `setup.ts` is the Vitest setup
 
 ## Pitfalls

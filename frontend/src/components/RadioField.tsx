@@ -3,6 +3,7 @@ import {Form} from 'react-bootstrap';
 import {useTranslation} from 'react-i18next';
 import {FieldWrapper} from './FieldWrapper';
 import {FieldProps, requiredRule} from './FieldProps';
+import {toolParamProps} from '../services/webMcpAttributes';
 
 export const RadioField: React.FC<FieldProps> = ({field, register, errorMessage}) => {
   const {t} = useTranslation();
@@ -15,6 +16,7 @@ export const RadioField: React.FC<FieldProps> = ({field, register, errorMessage}
           id={`${field.name}-${option.value}`}
           label={option.label}
           value={option.value}
+          {...toolParamProps(field)}
           {...register(field.name, requiredRule(field, t))}
           isInvalid={!!errorMessage}
         />

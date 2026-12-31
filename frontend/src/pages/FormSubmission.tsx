@@ -10,6 +10,8 @@ import {formDataClient} from '../services/formDataClient';
 import {DynamicForm} from '../components/DynamicForm.tsx';
 import {useTranslation} from 'react-i18next';
 import {FormValues} from '../types/Form';
+import {useWebMcpTool} from '../hooks/useWebMcpTool';
+import {buildFillFormTool} from '../services/fillFormTool';
 
 export const FormSubmission: React.FC = () => {
   const {formKey, id} = useParams<{ formKey: string; id?: string }>();
@@ -26,6 +28,7 @@ export const FormSubmission: React.FC = () => {
     handleSubmit,
     reset,
     setValue,
+    getValues,
     setError,
     formState: {errors},
   } = useForm<FormValues>();
@@ -57,6 +60,12 @@ export const FormSubmission: React.FC = () => {
       });
     }
   }, [submission, setValue]);
+
+  // In edit mode the tool waits for the submission, so its values are not overwritten by the load
+  const fillTool = form && (!isEditMode || submission)
+    ? buildFillFormTool(form.fields, setValue, getValues)
+    : null;
+  useWebMcpTool(fillTool);
 
   const mutation = useMutation({
     mutationFn: (data: Record<string, unknown>) => {

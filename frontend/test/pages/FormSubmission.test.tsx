@@ -1,6 +1,6 @@
 import {screen, waitFor} from '@testing-library/react';
 import {userEvent} from '@testing-library/user-event';
-import {beforeEach, describe, expect, it, vi} from 'vitest';
+import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest';
 import {FormSubmission} from '../../src/pages/FormSubmission';
 import {formClient} from '../../src/services/formClient';
 import {formDataClient} from '../../src/services/formDataClient';
@@ -9,6 +9,7 @@ import {TestFields} from '../testdata/TestFields';
 import {TestForms} from '../testdata/TestForms';
 import {TestSubmissions} from '../testdata/TestSubmissions';
 import {mockAuth, TestUsers} from '../testdata/TestUsers';
+import {installFakeModelContext, removeFakeModelContext, toolNamed} from '../testdata/FakeModelContext';
 
 // Mock dependencies
 vi.mock('react-oidc-context');
@@ -95,6 +96,53 @@ describe('FormSubmission Component', () => {
         );
         expect(screen.getByText('form.success')).toBeInTheDocument();
       });
+    });
+  });
+
+  describe('fill_form tool', () => {
+    afterEach(() => {
+      removeFakeModelContext();
+    });
+
+    it('fills the visible fields without submitting, and Submit then sends them', async () => {
+      const user = userEvent.setup();
+      const {tools} = installFakeModelContext();
+      vi.mocked(formClient.getForm).mockResolvedValue(form);
+      vi.mocked(formDataClient.submitForm).mockResolvedValue(submission);
+      renderCreate();
+
+      await screen.findByPlaceholderText(TestFields.text.placeholder);
+      const result = await toolNamed(tools, 'fill_form').execute({
+        fullName: submission.data.fullName,
+        email: submission.data.email,
+      });
+
+      expect(result.isError).toBeUndefined();
+      expect(result.content[0].text).toContain('nothing was submitted');
+      expect(screen.getByPlaceholderText(TestFields.text.placeholder)).toHaveValue(submission.data.fullName);
+      expect(screen.getByPlaceholderText(TestFields.email.placeholder)).toHaveValue(submission.data.email);
+      expect(formDataClient.submitForm).not.toHaveBeenCalled();
+
+      await user.click(screen.getByRole('button', {name: 'form.submit'}));
+      await waitFor(() => {
+        expect(formDataClient.submitForm).toHaveBeenCalledWith(
+          form.formKey,
+          {fullName: submission.data.fullName, email: submission.data.email},
+          token
+        );
+      });
+    });
+
+    it('fills nothing when a value is not a field of the form', async () => {
+      const {tools} = installFakeModelContext();
+      vi.mocked(formClient.getForm).mockResolvedValue(form);
+      renderCreate();
+
+      await screen.findByPlaceholderText(TestFields.text.placeholder);
+      const result = await toolNamed(tools, 'fill_form').execute({fullName: 'Jane', unknownField: 'x'});
+
+      expect(result.isError).toBe(true);
+      expect(screen.getByPlaceholderText(TestFields.text.placeholder)).toHaveValue('');
     });
   });
 
