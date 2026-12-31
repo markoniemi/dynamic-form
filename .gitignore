@@ -30,6 +30,7 @@ coverage/
 .vscode/
 
 /.claude/worktrees/
+.playwright-mcp/
 .terraform/
 terraform/*.tfstate
 terraform/*.tfstate.*

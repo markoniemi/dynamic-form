@@ -1,5 +1,5 @@
 import React from 'react';
-import {Navigate, Outlet, Route, Routes} from 'react-router-dom';
+import {Navigate, Outlet, Route, Routes, useNavigate} from 'react-router-dom';
 import {useAuth} from 'react-oidc-context';
 import {useTranslation} from 'react-i18next';
 import {Button, Card, Col, Container, Row, Spinner} from 'react-bootstrap';
@@ -10,9 +10,17 @@ import {FormSubmissions} from '../pages/FormSubmissions';
 import {SubmissionDetail} from '../pages/SubmissionDetail';
 import {EditForm} from '../pages/EditForm.tsx';
 import {Login} from '../pages/Login';
+import {useWebMcpTool} from '../hooks/useWebMcpTool';
+import {listFormsTool, openFormTool} from '../services/formTools';
 
 const RequireAuth: React.FC = () => {
-  const {isAuthenticated} = useAuth();
+  const {isAuthenticated, user} = useAuth();
+  const navigate = useNavigate();
+  const token = user?.access_token;
+
+  // Offered only while signed in: the tools are removed when the user logs out
+  useWebMcpTool(isAuthenticated && token ? listFormsTool(token) : null);
+  useWebMcpTool(isAuthenticated && token ? openFormTool(token, navigate) : null);
 
   if (!isAuthenticated) {
     return <Navigate to="/login" replace/>;
