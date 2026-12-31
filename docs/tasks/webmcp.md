@@ -1,9 +1,10 @@
 ---
 id: webmcp
-status: in_progress
+status: in_review
 priority: high
 kind: feature
 branch: feature/webmcp
+pr: https://github.com/markoniemi/dynamic-form/pull/5
 ---
 
 - add webmcp support
@@ -92,3 +93,25 @@ No changes to `api/`, `backend/`, `pom.xml`, the database or the auth server.
 
 - The declarative API section was read from Chrome's pages and a write-up, not run. Step 1 must run before any code. Chrome's pages do not say what happens when a tool throws, a name is registered twice, or a value is not an option.
 - React StrictMode registers, unregisters and registers again in development; check the declarative tool survives that.
+
+## AI review
+
+- test: passed. Frontend 76 of 76, run before and after the review fixes. Backend not run: no backend change.
+- simplify: one fix, the two branches of `fieldSchema` merged into one. The four review agents were not started; the review was done inline.
+- code-review (medium): four findings. Fixed: the form title is no longer in the `fill_form` description, since another user's title could carry instructions to the agent; `fill_form` now validates the fields it fills, so an old error goes away. Left out: the same attribute on every radio and checkbox option (harmless, nothing reads it); a checkbox with no options rejects every value (such a checkbox renders no inputs).
+- ponytail-review: ship. One decision for the human: the `toolparamdescription` attributes have no effect while the declarative form tool is off. Kept because the plan asked for them; remove them if they stay unused. The repeated-attribute nit is left out, as above.
+
+## How to review
+
+Read the branch diff in PR #5 (`git diff master...feature/webmcp`). Checks run:
+
+1. Frontend tests: `cd frontend; npm test` gives 76 of 76.
+2. Local stack: auth server on 9000, backend on 8080, `npm run dev` in `frontend/` on 5173. The WebMCP flag is on in the browser used.
+3. Sign in at `http://localhost:5173` as the demo user. Signed-in pages offer `list_forms` and `open_form`. The forms list shows three forms: contact, feedback, survey.
+4. Checked in Playwright Chromium (version 159) with the flag on, not in your own Chrome, which the extension could not reach:
+   - `list_forms` returns the three forms; `open_form("contact")` opens `/forms/contact`.
+   - `fill_form({notAField: ...})` is rejected and fills nothing; `fill_form({name: "Jane Doe"})` fills the name and lists the required fields still empty.
+   - All three forms were filled through the tool and submitted with the Submit button. The submissions were deleted afterwards.
+5. Declarative check, step 1 of the plan: the form tool with `toolname` is registered by Chrome and gets a schema with the field descriptions and options. Calling it with `executeTool` fails with `Tool execution failed.`, and nothing is filled. The app therefore does not use the declarative form tool.
+
+Not run: the flag in your own Chrome, and Firefox or Safari, which have no WebMCP.
