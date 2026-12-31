@@ -42,7 +42,7 @@ The user checks the filled form and presses Submit. This way the browser's requi
 | Where | Attribute | Value |
 | :- | :- | :- |
 | `<form>` in `FormSubmission` | `toolname` | a name for the form's purpose, made unique per form key (e.g. `fill-form-<formKey>`; final name chosen in step 1) |
-| `<form>` | `tooldescription` | "Fill in the form \"<title>\". Values are only put in the fields; the user presses Submit." |
+| `<form>` | `tooldescription` | "Fill in the form \"\<title\>\". Values are only put in the fields; the user presses Submit." |
 | each field control | `toolparamdescription` | the field label, plus the allowed options for select, radio and checkbox fields (e.g. "Country. One of: Finland, Sweden.") |
 
 Attributes are set only in the rendered page, so they exist only while the form is on screen. That also covers the "signed in" condition of the other tools.

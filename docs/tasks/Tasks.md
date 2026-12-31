@@ -1,6 +1,6 @@
 ---
-create_branch: true
-create_pull_request: true
+create_branch: false
+create_pull_request: false
 commit_state_changes: true
 main_branch: master
 ---
