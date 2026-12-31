@@ -1,6 +1,6 @@
 ---
 id: webmcp
-status: plan_review
+status: planning
 priority: high
 kind: feature
 branch: feature/webmcp
