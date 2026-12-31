@@ -1,6 +1,6 @@
 ---
 id: webmcp
-status: approved
+status: done
 priority: high
 kind: feature
 branch: feature/webmcp
