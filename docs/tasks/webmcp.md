@@ -1,6 +1,6 @@
 ---
 id: webmcp
-status: planned
+status: in_progress
 priority: high
 kind: feature
 branch: feature/webmcp
